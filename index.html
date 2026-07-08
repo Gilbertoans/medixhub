@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MedixHub Sistemas</title>
+
+    <!-- Fonts e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Reset e base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #1a1a2e;
+            background-color: #f8f9fc;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Cores da marca (conforme manual) */
+        :root {
+            --roxo: #8F2AC6;
+            --azul-escuro: #0C1E49;
+            --roxo-claro: #b56ad9;
+            --cinza-claro: #f0f2f5;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        /* Logo como imagem */
+        .logo-img {
+            height: 150px; /* Ajuste conforme o tamanho real da imagem */
+            width: auto;
+            display: block;
+        }
+
+        /* Navegação */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: var(--azul-escuro);
+            transition: color 0.2s;
+            font-size: 0.95rem;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: var(--roxo);
+            border-bottom-color: var(--roxo);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--azul-escuro);
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            background-image: url('hero.svg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--roxo-claro);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 10px;
+            opacity: 0.9;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+
+        /* Seções comuns */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: var(--azul-escuro);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--roxo);
+            margin-top: 8px;
+        }
+
+        .section-title.center {
+            text-align: center;
+        }
+        .section-title.center::after {
+            margin: 8px auto 0;
+        }
+
+        .bg-light {
+            background-color: var(--cinza-claro);
+        }
+
+        /* Experiência */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .exp-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border-left: 5px solid var(--roxo);
+        }
+
+        .exp-item h3 {
+            font-size: 2.5rem;
+            color: var(--roxo);
+            font-weight: 900;
+        }
+
+        .exp-item p {
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        .exp-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .stat {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .stat .number {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--roxo);
+        }
+
+        /* Metodologia */
+        .method-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px 20px;
+            margin-top: 20px;
+        }
+
+        .method-step {
+            background: white;
+            padding: 18px 28px;
+            border-radius: 60px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+            font-weight: 700;
+            color: var(--azul-escuro);
+            border: 2px solid transparent;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .method-step:hover {
+            border-color: var(--roxo);
+            color: var(--roxo);
+        }
+
+        .method-arrow {
+            font-size: 1.8rem;
+            color: var(--roxo);
+            font-weight: 300;
+        }
+
+        /* Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 2fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--roxo);
+            margin-bottom: 16px;
+        }
+
+        .service-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--azul-escuro);
+        }
+
+        .service-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Parceiros */
+        .parceiros-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .parceiro-item {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--azul-escuro);
+            border: 1px solid #eaeef5;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .parceiro-item:hover {
+            border-color: var(--roxo);
+            color: var(--roxo);
+        }
+
+        .parceiro-item small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        /* Contato */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+        }
+
+        .contact-info p {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-info i {
+            color: var(--roxo);
+            width: 24px;
+            font-size: 1.2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #dce0e8;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            transition: 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--roxo);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(143, 42, 198, 0.15);
+        }
+
+        .contact-form button {
+            background: var(--roxo);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .contact-form button:hover {
+            background: var(--azul-escuro);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--azul-escuro);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.95rem;
+        }
+
+        .logo-footer-img{
+            align-items: center;
+            width: 250px;
+            
+        }
+
+        footer .footer-logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        footer .footer-logo span {
+            color: var(--roxo-claro);
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0.8rem;
+                width: 100%;
+                padding: 16px 0 8px;
+                border-top: 1px solid #eceef2;
+            }
+
+            nav ul.open {
+                display: flex;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 8px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+
+            .method-flow {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .method-arrow {
+                transform: rotate(90deg);
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Logo como imagem -->
+            <img src="Logo.png" alt="MedixHub Sistemas" class="logo-img">
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#quem-somos">Quem somos</a></li>
+                    <li><a href="#experiencia">Experiência</a></li>
+                    <li><a href="#metodologia">Metodologia</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#parceiros">Parceiros</a></li>
+                    <li><a href="#contato">Fale Conosco</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Conectamos empresas levando <span>saúde</span> além das fronteiras.</h1>
+            <p>Avançamos como seu especialista no Brasil, responsáveis por expandir sua marca no mercado de forma adequada e profissional.</p>
+            <p class="sub"><i class="fas fa-heartbeat" style="margin-right: 8px;"></i> Saúde e custos de um especialista</p>
+        </div>
+    </section>
+
+    <!-- Quem somos / Experiência resumida -->
+    <section id="quem-somos">
+        <div class="container">
+            <h2 class="section-title">17 anos de experiência na área médica.</h2>
+            <div class="experience-grid">
+                <div class="exp-item">
+                    <h3>+17</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ligula nec nunc tincidunt.</p>
+                </div>
+                <div class="exp-item">
+                    <h3>Global</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+                </div>
+            </div>
+            <div class="exp-stats">
+                <div class="stat">
+                    <div class="number">60</div>
+                    <p>Projetos</p>
+                </div>
+                <div class="stat">
+                    <div class="number">12</div>
+                    <p>Profissionais</p>
+                </div>
+                <div class="stat">
+                    <div class="number">10</div>
+                    <p>Países atendidos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metodologia -->
+    <section id="metodologia" class="bg-light">
+        <div class="container">
+            <h2 class="section-title center">Nossa metodologia</h2>
+            <div class="method-flow">
+                <span class="method-step">FORNECEDOR</span>
+                <span class="method-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="method-step">FABRICANTE</span>
+                <span class="method-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="method-step">IMPORTADOR MASTER</span>
+                <span class="method-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="method-step">DISTRIBUIDOR</span>
+                <span class="method-arrow"><i class="fas fa-arrow-right"></i></span>
+                <span class="method-step">GRUPOS DE COMPRA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos">
+        <div class="container">
+            <h2 class="section-title center">Nossos serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h4>Preparamos a sua empresa</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vel semper nunc.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Time experiente e confiável</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eget justo vel neque.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Relacionamento institucional</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec auctor nisi a nulla.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Equipe especializada</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Parceiros -->
+    <section id="parceiros" class="bg-light">
+        <div class="container">
+            <h2 class="section-title center">Parcerias com Associações e Plataformas estratégicas</h2>
+            <p style="text-align:center; max-width:700px; margin: 0 auto 20px; color:#555;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor.</p>
+            <div class="parceiros-logos">
+                <div class="parceiro-item">
+                    Abraidi
+                    <small>Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</small>
+                </div>
+                <div class="parceiro-item">
+                    Sehamed
+                    <small>Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</small>
+                </div>
+                <div class="parceiro-item" style="border-color: var(--roxo);">
+                    <i class="fas fa-check-circle" style="color: var(--roxo); margin-right: 8px;"></i>
+                    Qualidade e atendimento
+                    <small>Lorem ipsum dolor sit amet, consectetuer.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="section-title center">Fale Conosco</h2>
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, Brasil</p>
+                    <p><i class="fas fa-phone-alt"></i> +55 (11) 9 9999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@medixhub.com</p>
+                    <p><i class="fas fa-clock"></i> Seg–Sex, 9h – 18h</p>
+                    <p style="margin-top:20px; font-style:italic; color:#555;">Fácil e rápido – entre em contato com nossa equipe.</p>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Seu nome" required>
+                    <input type="email" placeholder="Seu e-mail" required>
+                    <input type="text" placeholder="Assunto">
+                    <textarea rows="4" placeholder="Mensagem" required></textarea>
+                    <button type="submit">Enviar mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="Logo_branco.png" alt="MedixHub Sistemas" class="logo-footer-img">
+            <p style="margin-top:8px;">&copy; 2026 MedixHub Sistemas. Todos os direitos reservados.</p>
+            <p style="font-size:0.85rem; opacity:0.6; margin-top:6px;">Conectamos empresas levando saúde além das fronteiras.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Menu mobile
+        const toggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        toggle.addEventListener('click', function() {
+            navMenu.classList.toggle('open');
+        });
+
+        // Fechar menu ao clicar em um link (mobile)
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+            });
+        });
+
+        // Scroll suave para as âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
